@@ -75,7 +75,7 @@ def test_judge_rejection_triggers_revision_with_feedback():
         reports=["draft [1]", "better [1][2]"],
         verdicts=[
             Verdict(coverage=2, grounding=4, issues=["misses part b"], passed=False),
-            Verdict(coverage=5, grounding=5, passed=True),
+            Verdict(coverage=5, grounding=5, issues=[], passed=True),
         ],
     )
     out = simulate(Nodes(llm, fake_search, FAST), "why?")
@@ -94,7 +94,7 @@ def test_revision_loop_is_bounded():
 
 
 def test_bad_citation_overrides_llm_judge():
-    llm = FakeLLM(reports=["claim [7]"], verdicts=[Verdict(coverage=5, grounding=5, passed=True)])
+    llm = FakeLLM(reports=["claim [7]"], verdicts=[Verdict(coverage=5, grounding=5, issues=[], passed=True)])
     out = simulate(Nodes(llm, fake_search, Settings(backoff=0, max_revisions=0)), "why?")
     assert not out["verdict"]["passed"]
     assert "don't match any source" in out["verdict"]["issues"][0]

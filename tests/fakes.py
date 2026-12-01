@@ -5,7 +5,7 @@ class FakeLLM:
     def __init__(self, subquestions=2, reports=None, verdicts=None, fail_on=()):
         self.subquestions = subquestions
         self.reports = list(reports or ["Answer [1] and [2]."])
-        self.verdicts = list(verdicts or [Verdict(coverage=5, grounding=5, passed=True)])
+        self.verdicts = list(verdicts or [Verdict(coverage=5, grounding=5, issues=[], passed=True)])
         self.fail_on = set(fail_on)
         self.calls = []
 

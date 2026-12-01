@@ -22,7 +22,7 @@ def test_graph_fans_out_and_merges():
 def test_graph_revision_loop():
     llm = FakeLLM(
         reports=["draft [1]", "final [1][2]"],
-        verdicts=[Verdict(coverage=2, grounding=2, issues=["x"], passed=False), Verdict(coverage=5, grounding=5, passed=True)],
+        verdicts=[Verdict(coverage=2, grounding=2, issues=["x"], passed=False), Verdict(coverage=5, grounding=5, issues=[], passed=True)],
     )
     out = run("why?", llm, fake_search, Settings(backoff=0))
     assert out["report"] == "final [1][2]"

@@ -20,7 +20,8 @@ class Notes(BaseModel):
 
 
 class Verdict(BaseModel):
-    coverage: int = Field(ge=1, le=5, description="does the report answer every part of the question")
-    grounding: int = Field(ge=1, le=5, description="is every claim backed by a cited source")
-    issues: list[str] = Field(default_factory=list, description="concrete problems to fix, empty if none")
+    # no defaults or min/max here: OpenAI strict structured outputs reject some of them
+    coverage: int = Field(description="1 to 5: does the report answer every part of the question")
+    grounding: int = Field(description="1 to 5: is every claim backed by a cited source")
+    issues: list[str] = Field(description="concrete problems to fix, empty list if none")
     passed: bool
